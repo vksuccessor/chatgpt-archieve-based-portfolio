@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vivekanand Singh — Portfolio & Chat Archive</title>
+  <meta name="description" content="Portfolio, projects, and a searchable archive of my chats with ChatGPT." />
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121823; --muted:#7b8794; --soft:#1a2230; --text:#e9eef5; --acc:#66e0a3; --accent-2:#7aa2ff; --warn:#ffcc66;
+      --radius:18px; --gap:18px; --shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;background:linear-gradient(180deg,#0b0f14,#0e141d);color:var(--text)}
+    a{color:var(--acc);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:min(1100px,92vw);margin:0 auto}
+
+    /* Nav */
+    nav{position:sticky;top:0;z-index:40;background:rgba(11,15,20,.8);backdrop-filter:blur(8px);border-bottom:1px solid #1b2433}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.4px}
+    .brand .dot{width:10px;height:10px;border-radius:999px;background:var(--acc);box-shadow:0 0 16px var(--acc)}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap}
+    .nav-links a{padding:8px 12px;border-radius:999px;background:transparent;border:1px solid #1e2a3b}
+    .nav-links a:hover{background:#121826}
+    .theme-toggle{border:1px solid #1e2a3b;background:transparent;border-radius:999px;padding:8px 12px;cursor:pointer;color:var(--text)}
+
+    header.hero{padding:64px 0 36px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--gap)}
+    .card{background:var(--card);border:1px solid #1b2433;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .pad{padding:22px}
+    .big{font-size:44px;line-height:1.05;margin:0}
+    .sub{color:var(--muted);margin:10px 0 0}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .badge{font-size:12px;color:#cfe3ff;background:#182134;padding:6px 10px;border-radius:999px;border:1px solid #243149}
+
+    /* Sections */
+    section{padding:26px 0}
+    h2{margin:0 0 14px;font-size:26px}
+    .grid{display:grid;gap:var(--gap)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:920px){.hero-grid{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+
+    .list{display:grid;gap:12px}
+    .list .item{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid #1b2433;border-radius:12px;padding:14px}
+    .list .item .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#17202e}
+    .muted{color:var(--muted)}
+
+    /* Projects */
+    .proj{display:flex;flex-direction:column;gap:10px}
+    .proj .thumb{height:140px;border-radius:12px;background:linear-gradient(135deg,#152032,#0f1a28);border:1px solid #1b2433}
+
+    /* Chat archive */
+    .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .tools input[type="text"], .tools input[type="file"], .tools textarea{background:#121826;border:1px solid #1b2433;color:var(--text);padding:10px;border-radius:10px}
+    .tools textarea{width:100%;min-height:120px}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid #203049;background:#121826;color:var(--text);cursor:pointer}
+    .btn:hover{background:#172237}
+    .btn.primary{background:linear-gradient(135deg,var(--acc),#5dd3f3);border:none;color:#041218;font-weight:700}
+    .btn.ghost{background:transparent;border:1px dashed #2a3952}
+
+    .chat-card{background:var(--soft);border:1px solid #1b2433;border-radius:14px}
+    .chat-head{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer}
+    .chat-title{font-weight:600}
+    .chat-meta{font-size:12px;color:var(--muted)}
+    .chat-body{display:none;padding:0 14px 14px}
+    .chip{font-size:11px;padding:4px 8px;border:1px solid #22324a;border-radius:999px;background:#141e2c;color:#c9d7ea}
+    .chips{display:flex;gap:6px;flex-wrap:wrap}
+
+    .footer{padding:32px 0;color:#9bb0c9;text-align:center}
+
+    /* Light mode */
+    .light{--bg:#f7fbff;--card:#ffffff;--soft:#f4f7fb;--text:#0b1a2b;--muted:#4c5a6b;--shadow:0 8px 30px rgba(0,0,0,.08)}
+    .light nav{background:rgba(255,255,255,.85);border-bottom:1px solid #e6edf7}
+    .light .nav-links a{border:1px solid #d7e1f3}
+    .light .theme-toggle{border:1px solid #d7e1f3}
+    .light .list .item{border:1px solid #e6edf7;background:#f7fbff}
+    .light .proj .thumb{border:1px solid #e6edf7;background:linear-gradient(135deg,#f4f7fb,#eef4ff)}
+    .light .chat-card{border:1px solid #e6edf7;background:#ffffff}
+    .light .btn{border:1px solid #d7e1f3;background:#ffffff}
+
+    /* Toast */
+    .toast{position:fixed;right:18px;bottom:18px;background:#121826;border:1px solid #1b2433;color:var(--text);padding:12px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.22s;box-shadow:var(--shadow);z-index:60}
+    .toast.show{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand"><span class="dot"></span> Vivekanand Singh</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#chats">Chat Archive</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌗</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-grid">
+      <div class="card pad">
+        <h1 class="big">Building useful things — and keeping receipts 📚</h1>
+        <p class="sub">This is my portfolio and a live, searchable archive of my conversations with ChatGPT — from experiments to deep dives. Import your full chat export to see everything.</p>
+        <div class="badges">
+          <span class="badge">Full‑stack curious</span>
+          <span class="badge">Linux user</span>
+          <span class="badge">Automation enthusiast</span>
+          <span class="badge">Based in India</span>
+        </div>
+      </div>
+      <div class="card pad">
+        <h2 style="margin-top:0">Quick Facts</h2>
+        <div class="list">
+          <div class="item"><div class="icon">🛠️</div><div><b>Currently tinkering:</b> Social media character app, chat archive tooling</div></div>
+          <div class="item"><div class="icon">💻</div><div><b>Comfort zone:</b> HTML/CSS/JS, Linux, Git, basic networking</div></div>
+          <div class="item"><div class="icon">🚀</div><div><b>Goals:</b> Ship fast, iterate, document the journey</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <h2>About</h2>
+      <div class="card pad">
+        <p>Hi, I’m <b>Vivekanand Singh</b>. I build, break, and learn in public. This site doubles as my portfolio and a knowledge base of my ChatGPT sessions, so I (and you) can trace ideas end‑to‑end.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid cols-3">
+        <div class="card pad"><b>Frontend</b><div class="muted">HTML • CSS • JavaScript • Responsive UI</div></div>
+        <div class="card pad"><b>Dev Tools</b><div class="muted">VS Code • Git & GitHub • CLI</div></div>
+        <div class="card pad"><b>Ops & OS</b><div class="muted">Linux (Kali/Debian) • Networking basics</div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid cols-3">
+        <div class="card pad proj">
+          <div class="thumb"></div>
+          <div><b>Character‑based Social App</b></div>
+          <div class="muted">Designing flows, landing page, and growth loops.</div>
+        </div>
+        <div class="card pad proj">
+          <div class="thumb"></div>
+          <div><b>Amazon FBA Ops</b></div>
+          <div class="muted">Listings, FC logistics, GST workflows.</div>
+        </div>
+        <div class="card pad proj">
+          <div class="thumb"></div>
+          <div><b>Linux Toolbox</b></div>
+          <div class="muted">Drivers, .deb installs, network scans.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chats">
+      <h2>Chat Archive</h2>
+      <div class="card pad">
+        <div class="tools">
+          <input id="search" type="text" placeholder="Search title/summary/contents… (e.g., \"FBA\", \"GitHub\")" />
+          <button class="btn" id="btnExport">Export filtered as JSON</button>
+          <button class="btn ghost" id="btnClearFilter">Clear search</button>
+        </div>
+        <details class="card pad" style="margin-bottom:12px;background:transparent;border:1px dashed #2a3952">
+          <summary><b>➕ Import full history</b> (paste JSON or load a file)</summary>
+          <div class="tools" style="margin-top:12px">
+            <input id="file" type="file" accept=".json" />
+            <button class="btn" id="btnLoadFile">Load file</button>
+          </div>
+          <div class="tools">
+            <textarea id="paste" placeholder='Paste an array of chats: [{"date":"2025-08-18","title":"Send stock to Amazon FBA","messages":[...]}]'></textarea>
+          </div>
+          <div class="tools">
+            <button class="btn primary" id="btnLoadPaste">Load pasted JSON</button>
+            <button class="btn" id="btnSample">Load sample from recent sessions</button>
+          </div>
+          <small class="muted">Tip: In ChatGPT settings you can export your data. Unzip and find <code>conversations.json</code>. You can import that file here.</small>
+        </details>
+
+        <div id="stats" class="muted" style="margin-bottom:10px"></div>
+        <div id="chatList" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="grid cols-2">
+        <div class="card pad">
+          <div><b>Email</b></div>
+          <div class="muted">you@example.com</div>
+        </div>
+        <div class="card pad">
+          <div><b>GitHub</b></div>
+          <div class="muted"><a href="#">github.com/yourhandle</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer container">© <span id="year"></span> Vivekanand Singh • Built with vanilla HTML/CSS/JS • Dark‑mode ready</div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ====== Simple utility functions ======
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const toast = (msg)=>{const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000)};
+
+    // ====== Theme toggle ======
+    const storedTheme = localStorage.getItem('theme');
+    if(storedTheme==='light') document.body.classList.add('light');
+    $('#themeToggle').addEventListener('click',()=>{
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light')?'light':'dark');
+    });
+
+    // ====== Sample (recent) chats from your sessions here (titles only) ======
+    const PRELOADED_CHATS = [
+      {date:'2025-08-20T23:00:00+05:30', title:'Create pie chart in Excel from movie types', summary:'Build pie chart and percentages for action/comedy/drama/horror.', tags:['excel','charts','data']},
+      {date:'2025-08-20', title:'Setup GitHub with VS Code', summary:'Step-by-step to push/commit code directly from VS Code.', tags:['git','vscode']},
+      {date:'2025-08-20', title:'Install Broadcom driver on Kali Linux', summary:'Kernel 6.12.33; troubleshoot modprobe; connect to hotspot.', tags:['linux','drivers','networking']},
+      {date:'2025-08-20', title:'Register for Amazon FBA & GST APOB', summary:'FBA registration, FC as additional place of business, approval timelines.', tags:['amazon','gst','fba']},
+      {date:'2025-08-20', title:'Explain image content in English', summary:'Translate and explain screenshot content.', tags:['translation']},
+      {date:'2025-08-19', title:'Mooltani × Innov Xperience collaboration ideas', summary:'Brand partnership angles for skincare visibility at event.', tags:['marketing','partnership']},
+      {date:'2025-08-18', title:'WhatsApp follow-up message drafting', summary:'Short, respectful follow-up after delayed response.', tags:['writing','communication']},
+      {date:'2025-08-19', title:'Send stock to Amazon FBA — FC storage space details', summary:'Cubic feet, rent, reasons, capacity changes.', tags:['amazon','fba','ops']},
+      {date:'2025-08-19', title:'Intern welcome message draft', summary:'Welcome note and screening questions for backend role.', tags:['hiring','writing']},
+      {date:'2025-08-18', title:'FBA SKU not showing for inbound', summary:'Troubleshoot: expiry date and recommended SKU list.', tags:['amazon','fba']},
+      {date:'2025-08-15', title:'Amazon listing write-up assistance', summary:'How-to usage copy, age restrictions, GHS hazard codes.', tags:['amazon','content']},
+      {date:'2025-08-18', title:'Network scanning on Linux', summary:'Where and how to run scans safely.', tags:['security','linux']},
+      {date:'2025-08-18', title:'Install .deb files', summary:'dpkg, apt, troubleshooting.', tags:['linux','packages']}
+    ];
+
+    // ====== State ======
+    let chats = [];
+    let filtered = [];
+
+    // ====== Render functions ======
+    function renderChats(list){
+      const wrap = $('#chatList');
+      wrap.className = 'grid';
+      wrap.style.gridTemplateColumns = '1fr';
+      wrap.innerHTML = '';
+      if(!list.length){ wrap.innerHTML = '<div class="muted">No chats match your search/import (yet).</div>'; return; }
+      list.forEach((c,i)=>{
+        const card = document.createElement('div');
+        card.className='chat-card';
+        card.innerHTML = `
+          <div class="chat-head" data-idx="${i}">
+            <div>
+              <div class="chat-title">${escapeHtml(c.title||'Untitled')}</div>
+              <div class="chat-meta">${fmtDate(c.date)} • ${(c.tags||[]).map(t=>`<span class="chip">${escapeHtml(t)}</span>`).join(' ')}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button class="btn" data-copy="${i}">Copy JSON</button>
+              <span>▾</span>
+            </div>
+          </div>
+          <div class="chat-body">
+            ${c.summary?`<p class="muted" style="margin:10px 0 0">${escapeHtml(c.summary)}</p>`:''}
+            ${Array.isArray(c.messages)? c.messages.slice(0,50).map(m=>renderMsg(m)).join('') : ''}
+            ${Array.isArray(c.messages) && c.messages.length>50? `<div class="muted" style="margin-top:8px">…and ${c.messages.length-50} more messages</div>`:''}
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+      $('#stats').textContent = `${list.length} chat${list.length!==1?'s':''} • ${countMessages(list)} message${countMessages(list)!==1?'s':''}`;
+
+      // Interactions
+      $$('#chatList .chat-head').forEach(h=>h.addEventListener('click', (e)=>{
+        if(e.target.closest('button')) return; // ignore when copy button clicked
+        const body = h.parentElement.querySelector('.chat-body');
+        body.style.display = body.style.display==='block' ? 'none' : 'block';
+      }));
+      $$('#chatList [data-copy]').forEach(b=>b.addEventListener('click',()=>{
+        const idx = +b.getAttribute('data-copy');
+        const data = filtered[idx];
+        navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+        toast('Copied chat JSON');
+      }));
+    }
+
+    const renderMsg = (m)=>{
+      const role = m.role||'user';
+      const who = role==='user'? '🧑‍💻 You' : role==='assistant'? '🤖 ChatGPT' : '🔹';
+      return `<div style="margin-top:10px;border-left:3px solid ${role==='user'?'var(--accent-2)':'var(--acc)'};padding-left:10px">
+        <div class="chat-meta">${who}${m.time? ' • '+fmtDate(m.time): ''}</div>
+        <div>${escapeHtml(m.content||'')}</div>
+      </div>`;
+    }
+
+    // ====== Helpers ======
+    function fmtDate(d){
+      if(!d) return 'Unknown date';
+      const dt = new Date(d);
+      if(isNaN(dt)) return d;
+      return dt.toLocaleString(undefined,{year:'numeric',month:'short',day:'2-digit'});
+    }
+    function escapeHtml(s){
+      return String(s).replace(/[&<>\"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+    }
+    function countMessages(list){
+      return list.reduce((n,c)=> n + (Array.isArray(c.messages)? c.messages.length:0), 0);
+    }
+    function normalizeChat(raw){
+      // Accepts a variety of shapes and normalizes keys.
+      const c = {
+        date: raw.create_time || raw.update_time || raw.date || null,
+        title: raw.title || raw.name || 'Untitled',
+        summary: raw.summary || raw.description || '',
+        tags: raw.tags || [],
+        messages: []
+      };
+      // ChatGPT export format: mapping from author.role/content.parts
+      if(Array.isArray(raw.mapping)){
+        // noop — uncommon shape
+      }
+      if(Array.isArray(raw.messages)){
+        c.messages = raw.messages.map(m=>({
+          role: m.role || (m.author?.role)||'user',
+          content: m.content || (Array.isArray(m.content?.parts)? m.content.parts.join('\n'): ''),
+          time: m.create_time || m.time || null
+        }));
+      } else if(raw.mapping && typeof raw.mapping==='object'){
+        // conversations.json uses a mapping of message id -> node
+        const nodes = Object.values(raw.mapping).filter(n=>n && n.message);
+        c.messages = nodes.map(n=>({
+          role: n.message.author?.role || 'user',
+          content: Array.isArray(n.message.content?.parts)? n.message.content.parts.join('\n'): (n.message.content?.text||''),
+          time: n.message.create_time || null
+        })).filter(x=>x.content);
+      }
+      // Auto-tag simple topics
+      const tt = (c.title + ' ' + c.summary).toLowerCase();
+      const tagIf = (k,t)=> tt.includes(k) && !c.tags.includes(t) && c.tags.push(t);
+      tagIf('linux','linux'); tagIf('amazon','amazon'); tagIf('fba','fba'); tagIf('git','git'); tagIf('excel','excel');
+      return c;
+    }
+
+    // ====== Import handlers ======
+    function loadArray(arr){
+      const normalized = arr.map(normalizeChat);
+      chats = [...chats, ...normalized];
+      // dedupe by title+date
+      const key = c=> `${c.title}|${c.date}`;
+      const seen = new Set();
+      chats = chats.filter(c=>{const k=key(c); if(seen.has(k)) return false; seen.add(k); return true});
+      applySearch();
+      toast(`Loaded ${normalized.length} chat${normalized.length!==1?'s':''}`);
+    }
+
+    $('#btnSample').addEventListener('click',()=>{
+      loadArray(PRELOADED_CHATS);
+    });
+
+    $('#btnLoadPaste').addEventListener('click',()=>{
+      try{
+        const raw = JSON.parse($('#paste').value.trim());
+        if(Array.isArray(raw)) loadArray(raw); else toast('JSON must be an array');
+      }catch(e){ toast('Invalid JSON'); }
+    });
+
+    $('#btnLoadFile').addEventListener('click',()=>{
+      const f = $('#file').files?.[0]; if(!f) return toast('Choose a .json file first');
+      const reader = new FileReader();
+      reader.onload = (ev)=>{
+        try{
+          const raw = JSON.parse(ev.target.result);
+          if(Array.isArray(raw)) loadArray(raw);
+          else if(Array.isArray(raw.conversations)) loadArray(raw.conversations);
+          else if(Array.isArray(raw.items)) loadArray(raw.items);
+          else toast('Could not find an array in that file');
+        }catch(e){ toast('Invalid JSON'); }
+      };
+      reader.readAsText(f);
+    });
+
+    // ====== Search & export ======
+    function applySearch(){
+      const q = ($('#search').value||'').toLowerCase();
+      filtered = chats.filter(c=>{
+        const blob = (c.title+' '+(c.summary||'')+' '+(c.messages||[]).map(m=>m.content).join(' ')).toLowerCase();
+        return !q || blob.includes(q);
+      }).sort((a,b)=> new Date(b.date||0) - new Date(a.date||0));
+      renderChats(filtered);
+    }
+    $('#search').addEventListener('input',applySearch);
+    $('#btnClearFilter').addEventListener('click',()=>{ $('#search').value=''; applySearch(); });
+
+    $('#btnExport').addEventListener('click',()=>{
+      const blob = new Blob([JSON.stringify(filtered, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'chat-archive.filtered.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ====== Kickoff ======
+    $('#year').textContent = new Date().getFullYear();
+    // Load samples by default so the page isn't empty
+    loadArray(PRELOADED_CHATS);
+  </script>
+</body>
+</html>
